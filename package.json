@@ -1,0 +1,20 @@
+{
+  "name": "ffmpeg-lint",
+  "version": "1.0.0",
+  "description": "Static linter for ffmpeg commands in shell scripts. Never runs your command.",
+  "type": "module",
+  "bin": { "ffmpeg-lint": "bin/ffmpeg-lint.js" },
+  "exports": "./src/lint.js",
+  "files": ["bin", "src"],
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node bin/ffmpeg-lint.js --smoke"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["ffmpeg", "lint", "linter", "shell", "video", "static-analysis"],
+  "author": "Vinay Kumar",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/vinay-tr/ffmpeg-lint.git" },
+  "bugs": "https://github.com/vinay-tr/ffmpeg-lint/issues",
+  "homepage": "https://github.com/vinay-tr/ffmpeg-lint#readme"
+}
