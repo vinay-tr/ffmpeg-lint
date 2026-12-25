@@ -51,7 +51,7 @@ are all `-vsync`, removed in current ffmpeg; the warnings are `-pix_fmt` on a co
 
 ## Not verified
 
-- Playback claims (`hevc-tag` on Apple software, yuv444p in players) were not tested on devices. They rest on the ffmpeg
+- Playback claims (`hevc-tag` on Apple software, yuv444p in players and Firefox) were not tested on devices. They rest on the ffmpeg
   commit message ["QuickTime (and other Apple software) requires 'hvc1'"](https://ffmpeg.org/pipermail/ffmpeg-cvslog/2017-November/110604.html)
   and on [ASWF's encoding guidelines](https://academysoftwarefoundation.github.io/EncodingGuidelines/Encodeh264.html).
   `--smoke` proves only the tag and the pixel format.

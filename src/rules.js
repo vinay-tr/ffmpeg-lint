@@ -284,8 +284,8 @@ export const rules = [
         // overlay converts to yuv420 on its own.
         if (filters.some((f) => /^(format|overlay)$/.test(f.name) || /format=/.test(f.args) || hasVariable(f.opt.value))) continue;
         const rgb = cmd.inputs.some((i) => RGB_IMAGES.includes(extension(i.url)));
-        report(out.word, rgb ? `RGB input is encoded as yuv444p unless told otherwise, which many players and browsers cannot show`
-          : `without -pix_fmt, ${encoder} keeps the pixel format of the source; 4:2:2, 4:4:4 or 10-bit sources give files many players cannot show`,
+        report(out.word, rgb ? `RGB input is encoded as yuv444p unless told otherwise, which many players and Firefox cannot play`
+          : `without -pix_fmt, ${encoder} keeps the pixel format of the source; 4:2:2, 4:4:4 or 10-bit sources give files many players cannot play`,
         'add -pix_fmt yuv420p', rgb ? 'warning' : undefined);
       }
     },
