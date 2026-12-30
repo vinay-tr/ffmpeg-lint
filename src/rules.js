@@ -213,6 +213,22 @@ export const rules = [
     },
   },
   {
+    id: 'unknown-output-format',
+    severity: 'error',
+    absence: true,
+    summary: 'Output without a file extension or an explicit format',
+    bad: 'ffmpeg -y -i in.mp4 -c copy outfile',
+    good: 'ffmpeg -y -i in.mp4 -c copy out.mp4',
+    check(cmd, report) {
+      for (const out of cmd.outputs) {
+        if (out.has('f') || hasVariable(out.url)) continue;
+        const pipe = isPipe(out.url);
+        if (!pipe && (!out.isFile() || extension(out.url) || /^[a-z][a-z0-9+.-]*:/i.test(out.url))) continue;
+        report(out.word, 'ffmpeg cannot infer an output format without a file extension', pipe ? 'set -f before the pipe' : 'add a file extension or set -f before the output');
+      }
+    },
+  },
+  {
     id: 'mp4-to-pipe',
     severity: 'error',
     absence: true,

@@ -108,6 +108,7 @@ and `--disable RULE,RULE` the whole run.
 | `misplaced-option` | error | An output option before -i, or an input option after it |
 | `removed-option` | error | An option current ffmpeg no longer accepts |
 | `removed-encoder` | error | An encoder current ffmpeg no longer ships |
+| `unknown-output-format` | error | Output without a file extension or an explicit format |
 | `mp4-to-pipe` | error | Plain MP4 written to a pipe |
 | `unquoted-filtergraph` | error | A filtergraph with an unquoted ; that the shell cuts in half |
 | `concat-protocol-mp4` | error | concat: protocol on MP4/MOV files, which keeps only the first |

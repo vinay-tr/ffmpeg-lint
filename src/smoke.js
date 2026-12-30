@@ -57,6 +57,7 @@ const PROOFS = {
   'misplaced-option': fails(/not a decoding option/),
   'removed-option': fails(/Unrecognized option 'vsync'/),
   'removed-encoder': fails(/Unknown encoder/),
+  'unknown-output-format': fails(/Unable to choose an output format/),
   'mp4-to-pipe': fails(/non seekable output/),
   'unquoted-filtergraph': fails(/unconnected|command not found/),
   'subtitles-in-mp4': fails(/codec not currently supported in container/),
